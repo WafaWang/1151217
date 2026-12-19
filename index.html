@@ -30,8 +30,9 @@
       color: var(--cream);
       font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
       background:
-        radial-gradient(circle at 50% 38%, rgba(39, 94, 67, .55), transparent 27rem),
-        linear-gradient(145deg, #07150f 0%, #10291d 62%, #07110d 100%);
+        radial-gradient(circle at 78% 34%, rgba(120, 169, 145, .18), transparent 24rem),
+        radial-gradient(circle at 18% 18%, rgba(237, 198, 110, .07), transparent 22rem),
+        linear-gradient(145deg, #203e32 0%, #315845 58%, #1b3328 100%);
     }
 
     body::before {
@@ -77,6 +78,56 @@
       position: relative;
       min-height: 100vh;
       overflow: hidden;
+    }
+
+    .history {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto 72px;
+      padding: 42px 48px;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 48px;
+      align-items: start;
+      border-top: 1px solid rgba(237, 198, 110, .22);
+      border-bottom: 1px solid rgba(237, 198, 110, .22);
+      background: rgba(255, 248, 232, .035);
+      backdrop-filter: blur(8px);
+    }
+
+    .history-label {
+      color: var(--gold);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 12px;
+      letter-spacing: .28em;
+    }
+
+    .history-label span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 248, 232, .48);
+      font-family: Georgia, serif;
+      font-size: 36px;
+      letter-spacing: 0;
+    }
+
+    .history-content {
+      max-width: 760px;
+    }
+
+    .history h2 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .history p {
+      margin: 0;
+      color: rgba(255, 248, 232, .72);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 2;
+      letter-spacing: .08em;
     }
 
     nav {
@@ -518,6 +569,17 @@
       .tree-wrap {
         transform: translate(-50%, -50%) scale(.88) rotateY(-7deg);
       }
+
+      .history {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 32px 24px;
+      }
+
+      .history-label span {
+        display: inline;
+        margin-left: 10px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -542,7 +604,7 @@
       <div class="nav-links">
         <a class="active" href="#">奇蹟之夜</a>
         <a href="#story">聖誕故事</a>
-        <a href="#wishes">許願清單</a>
+        <a href="#wishes">聖誕祝福</a>
       </div>
     </nav>
 
@@ -554,7 +616,7 @@
           在這個銀白色的夜晚，願溫暖與光芒<br>
           悄悄落在每個人的心中。
         </p>
-        <a class="cta" href="#wishes">
+        <a class="cta" href="#story">
           發送聖誕祝福
           <span class="cta-icon">→</span>
         </a>
@@ -588,6 +650,21 @@
         <div class="ground"></div>
       </div>
     </section>
+
+    <section class="history" id="story">
+      <div class="history-label">
+        CHRISTMAS
+        <span>12.25</span>
+      </div>
+      <div class="history-content" id="wishes">
+        <h2>聖誕節的由來</h2>
+        <p>
+          聖誕節源於西元四世紀，基督徒為紀念耶穌誕生而定於每年十二月二十五日。
+          隨著時代流傳，後來融合聖誕樹、燈飾、交換禮物與家人團聚等習俗。
+          今天，它不只是一個宗教節日，更成為分享祝福、傳遞善意與溫暖的時刻。
+        </p>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -619,17 +696,6 @@
       }
     });
 
-    document.querySelector(".cta").addEventListener("click", (event) => {
-      event.preventDefault();
-      document.querySelector(".description").animate(
-        [
-          { opacity: 1, transform: "translateY(0)" },
-          { opacity: .45, transform: "translateY(-4px)" },
-          { opacity: 1, transform: "translateY(0)" }
-        ],
-        { duration: 700, easing: "ease-out" }
-      );
-    });
   </script>
 </body>
 </html>
