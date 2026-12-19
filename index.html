@@ -253,7 +253,8 @@
       border: 1px solid rgba(237, 198, 110, .62);
       border-radius: 999px;
       color: var(--cream);
-      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
       font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
       font-size: 13px;
       letter-spacing: .18em;
@@ -280,6 +281,152 @@
     .cta:hover .cta-icon {
       background: rgba(8, 21, 15, .12);
       color: var(--pine-dark);
+    }
+
+    .wish-dialog {
+      width: min(520px, calc(100% - 32px));
+      max-height: min(90vh, 760px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid rgba(237, 198, 110, .42);
+      border-radius: 20px;
+      color: var(--cream);
+      background: linear-gradient(145deg, #244a38, #183526);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+    }
+
+    .wish-dialog::backdrop {
+      background: rgba(7, 17, 12, .72);
+      backdrop-filter: blur(6px);
+    }
+
+    .wish-dialog-inner {
+      padding: 32px;
+    }
+
+    .dialog-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .dialog-heading h2 {
+      margin: 0;
+      font-size: 27px;
+      letter-spacing: .06em;
+    }
+
+    .dialog-heading p {
+      margin: 8px 0 0;
+      color: rgba(255, 248, 232, .68);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 13px;
+    }
+
+    .dialog-close {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 248, 232, .24);
+      border-radius: 50%;
+      color: var(--cream);
+      background: transparent;
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .wish-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .wish-form label {
+      display: grid;
+      gap: 7px;
+      color: rgba(255, 248, 232, .85);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 13px;
+      letter-spacing: .06em;
+    }
+
+    .wish-form input,
+    .wish-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 248, 232, .2);
+      border-radius: 10px;
+      outline: none;
+      color: var(--cream);
+      background: rgba(7, 21, 14, .3);
+      font: inherit;
+      font-size: 15px;
+      letter-spacing: .03em;
+    }
+
+    .wish-form input:focus,
+    .wish-form textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(237, 198, 110, .12);
+    }
+
+    .wish-form textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .wish-preview {
+      padding: 18px;
+      border: 1px solid rgba(237, 198, 110, .35);
+      border-radius: 12px;
+      background: rgba(255, 248, 232, .06);
+    }
+
+    .wish-preview-title {
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: .2em;
+    }
+
+    .wish-preview p {
+      margin: 0;
+      color: var(--cream);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .copy-wish {
+      min-height: 48px;
+      border: 0;
+      border-radius: 999px;
+      color: #17291e;
+      background: var(--gold);
+      cursor: pointer;
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .copy-wish:hover {
+      transform: translateY(-2px);
+      background: #f4d991;
+    }
+
+    .copy-status {
+      min-height: 1.5em;
+      margin: -6px 0 0;
+      color: var(--gold);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 13px;
+      text-align: center;
     }
 
     .scene {
@@ -667,6 +814,38 @@
     </section>
   </main>
 
+  <dialog class="wish-dialog" aria-labelledby="wish-title">
+    <div class="wish-dialog-inner">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="wish-title">寫一張祝福小卡</h2>
+          <p>寫下心意，複製後分享給重要的人。</p>
+        </div>
+        <button class="dialog-close" type="button" aria-label="關閉祝福小卡">×</button>
+      </div>
+      <form class="wish-form">
+        <label>
+          收件人（選填）
+          <input class="recipient-input" type="text" maxlength="30" autocomplete="name" placeholder="親愛的朋友">
+        </label>
+        <label>
+          祝福內容
+          <textarea class="message-input" maxlength="120" required>願這個聖誕節帶給你滿滿的溫暖與喜悅！</textarea>
+        </label>
+        <label>
+          署名（選填）
+          <input class="sender-input" type="text" maxlength="30" placeholder="你的名字">
+        </label>
+        <div class="wish-preview" aria-live="polite">
+          <div class="wish-preview-title">MERRY CHRISTMAS</div>
+          <p class="preview-text"></p>
+        </div>
+        <button class="copy-wish" type="button">複製祝福卡</button>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
   <script>
     const snowfall = document.querySelector(".snowfall");
 
@@ -684,6 +863,69 @@
 
     const mouseLight = document.querySelector(".mouse-light");
     const tree = document.querySelector(".tree-wrap");
+    const wishDialog = document.querySelector(".wish-dialog");
+    const recipientInput = document.querySelector(".recipient-input");
+    const messageInput = document.querySelector(".message-input");
+    const senderInput = document.querySelector(".sender-input");
+    const previewText = document.querySelector(".preview-text");
+    const copyStatus = document.querySelector(".copy-status");
+    const wishButton = document.querySelector(".copy-wish");
+
+    function getWishText() {
+      const recipient = recipientInput.value.trim();
+      const message = messageInput.value.trim();
+      const sender = senderInput.value.trim();
+
+      return [
+        recipient ? `親愛的${recipient}：` : "",
+        message,
+        sender ? `— ${sender}` : ""
+      ].filter(Boolean).join("\n");
+    }
+
+    function updateWishPreview() {
+      previewText.textContent = getWishText();
+      copyStatus.textContent = "";
+    }
+
+    document.querySelector(".cta").addEventListener("click", () => {
+      wishDialog.showModal();
+      updateWishPreview();
+      messageInput.focus();
+    });
+
+    document.querySelector(".dialog-close").addEventListener("click", () => {
+      wishDialog.close();
+    });
+
+    [recipientInput, messageInput, senderInput].forEach((input) => {
+      input.addEventListener("input", updateWishPreview);
+    });
+
+    wishButton.addEventListener("click", async () => {
+      const wishText = getWishText();
+      if (!messageInput.reportValidity()) return;
+
+      try {
+        await navigator.clipboard.writeText(wishText);
+      } catch {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = wishText;
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        const copied = document.execCommand("copy");
+        temporaryInput.remove();
+
+        if (!copied) {
+          copyStatus.textContent = "無法自動複製，請手動選取祝福內容。";
+          return;
+        }
+      }
+
+      copyStatus.textContent = "祝福卡已複製，快分享給重要的人！";
+    });
 
     window.addEventListener("pointermove", (event) => {
       mouseLight.style.left = `${event.clientX}px`;
@@ -695,7 +937,6 @@
         tree.style.transform = `translate(-50%, -50%) rotateY(${x - 7}deg) rotateX(${-y}deg)`;
       }
     });
-
   </script>
 </body>
 </html>
