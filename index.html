@@ -85,13 +85,58 @@
       margin: 0 auto 72px;
       padding: 42px 48px;
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: 42% 1fr;
       gap: 48px;
       align-items: start;
       border-top: 1px solid rgba(237, 198, 110, .22);
       border-bottom: 1px solid rgba(237, 198, 110, .22);
       background: rgba(255, 248, 232, .035);
       backdrop-filter: blur(8px);
+    }
+
+    .history-photo {
+      position: relative;
+      min-height: 330px;
+      overflow: hidden;
+      border: 1px solid rgba(237, 198, 110, .25);
+      border-radius: 16px;
+      background:
+        linear-gradient(145deg, rgba(8, 21, 15, .08), rgba(8, 21, 15, .58)),
+        url("./德國黑森林.jpg") center / cover no-repeat;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, .22);
+    }
+
+    .history-photo::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 248, 232, .18);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .history-photo-caption {
+      position: absolute;
+      left: 28px;
+      bottom: 24px;
+      z-index: 1;
+      color: var(--cream);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, .62);
+    }
+
+    .history-photo-caption span {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--gold);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 11px;
+      letter-spacing: .28em;
+    }
+
+    .history-photo-caption strong {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 600;
+      letter-spacing: .05em;
     }
 
     .history-label {
@@ -112,6 +157,7 @@
 
     .history-content {
       max-width: 760px;
+      padding-top: 18px;
     }
 
     .history h2 {
@@ -769,6 +815,14 @@
         padding: 32px 24px;
       }
 
+      .history-photo {
+        min-height: 280px;
+      }
+
+      .history-content {
+        padding-top: 4px;
+      }
+
       .history-label span {
         display: inline;
         margin-left: 10px;
@@ -853,9 +907,11 @@
     </section>
 
     <section class="history" id="story">
-      <div class="history-label">
-        CHRISTMAS
-        <span>12.25</span>
+      <div class="history-photo" role="img" aria-label="德國黑森林山間霧景">
+        <div class="history-photo-caption">
+          <span>BLACK FOREST</span>
+          <strong>德國 · 黑森林</strong>
+        </div>
       </div>
       <div class="history-content" id="wishes">
         <h2>聖誕節的由來</h2>
