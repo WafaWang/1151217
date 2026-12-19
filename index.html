@@ -377,6 +377,15 @@
       resize: vertical;
     }
 
+    .message-meta {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -10px;
+      color: rgba(255, 248, 232, .55);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 12px;
+    }
+
     .wish-preview {
       padding: 18px;
       border: 1px solid rgba(237, 198, 110, .35);
@@ -418,6 +427,43 @@
     .copy-wish:hover {
       transform: translateY(-2px);
       background: #f4d991;
+    }
+
+    .wish-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .send-wish {
+      min-height: 48px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--cream);
+      background: rgba(237, 198, 110, .08);
+      cursor: pointer;
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .send-wish:hover {
+      transform: translateY(-2px);
+      background: rgba(237, 198, 110, .16);
+    }
+
+    .wish-sent .ornament {
+      animation: wish-pulse .65s ease-in-out 3;
+    }
+
+    @keyframes wish-pulse {
+      50% {
+        transform: scale(1.8);
+        filter: brightness(1.8);
+        box-shadow: 0 0 28px rgba(237, 198, 110, .85);
+      }
     }
 
     .copy-status {
@@ -727,6 +773,14 @@
         display: inline;
         margin-left: 10px;
       }
+
+      .wish-dialog-inner {
+        padding: 24px 20px;
+      }
+
+      .wish-actions {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -763,10 +817,10 @@
           在這個銀白色的夜晚，願溫暖與光芒<br>
           悄悄落在每個人的心中。
         </p>
-        <a class="cta" href="#story">
+        <button class="cta" type="button">
           發送聖誕祝福
           <span class="cta-icon">→</span>
-        </a>
+        </button>
       </div>
 
       <div class="scene" aria-label="發光的聖誕樹插圖">
@@ -832,6 +886,7 @@
           祝福內容
           <textarea class="message-input" maxlength="120" required>願這個聖誕節帶給你滿滿的溫暖與喜悅！</textarea>
         </label>
+        <div class="message-meta"><span class="message-count">21</span>/120</div>
         <label>
           署名（選填）
           <input class="sender-input" type="text" maxlength="30" placeholder="你的名字">
@@ -840,7 +895,10 @@
           <div class="wish-preview-title">MERRY CHRISTMAS</div>
           <p class="preview-text"></p>
         </div>
-        <button class="copy-wish" type="button">複製祝福卡</button>
+        <div class="wish-actions">
+          <button class="send-wish" type="submit">送出祝福</button>
+          <button class="copy-wish" type="button">複製祝福卡</button>
+        </div>
         <p class="copy-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -870,6 +928,9 @@
     const previewText = document.querySelector(".preview-text");
     const copyStatus = document.querySelector(".copy-status");
     const wishButton = document.querySelector(".copy-wish");
+    const wishForm = document.querySelector(".wish-form");
+    const messageCount = document.querySelector(".message-count");
+    const treeWrap = document.querySelector(".tree-wrap");
 
     function getWishText() {
       const recipient = recipientInput.value.trim();
@@ -886,6 +947,7 @@
     function updateWishPreview() {
       previewText.textContent = getWishText();
       copyStatus.textContent = "";
+      messageCount.textContent = messageInput.value.length;
     }
 
     document.querySelector(".cta").addEventListener("click", () => {
@@ -900,6 +962,23 @@
 
     [recipientInput, messageInput, senderInput].forEach((input) => {
       input.addEventListener("input", updateWishPreview);
+    });
+
+    wishForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!messageInput.reportValidity()) return;
+
+      copyStatus.textContent = "祝福已送出，願這份溫暖照亮對方的心！";
+      document.body.classList.add("wish-sent");
+      treeWrap.classList.add("wish-sent");
+      window.setTimeout(() => {
+        document.body.classList.remove("wish-sent");
+        treeWrap.classList.remove("wish-sent");
+      }, 2200);
+    });
+
+    wishDialog.addEventListener("click", (event) => {
+      if (event.target === wishDialog) wishDialog.close();
     });
 
     wishButton.addEventListener("click", async () => {
